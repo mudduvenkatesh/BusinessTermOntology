@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Term Ontology — PE · IB · Alt Investments</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; color: #172B4D; line-height: 1.6; margin: 0; padding: 24px 32px; max-width: 1100px; }
+  h1 { font-size: 24px; font-weight: 600; color: #172B4D; margin: 0 0 4px; }
+  h2 { font-size: 18px; font-weight: 600; color: #172B4D; margin: 32px 0 12px; border-bottom: 2px solid #DFE1E6; padding-bottom: 6px; }
+  h3 { font-size: 15px; font-weight: 600; color: #172B4D; margin: 20px 0 8px; }
+  h4 { font-size: 13px; font-weight: 600; color: #5E6C84; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin: 0 0 12px; color: #344563; }
+  .subtitle { color: #5E6C84; font-size: 13px; margin-bottom: 24px; }
+  .toc { background: #F4F5F7; border-radius: 6px; padding: 16px 20px; margin-bottom: 32px; display: inline-block; min-width: 300px; }
+  .toc-title { font-weight: 600; font-size: 13px; color: #5E6C84; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { margin: 4px 0; font-size: 13px; }
+  .toc a { color: #0052CC; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  /* Level overview table */
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; font-size: 13px; }
+  th { background: #F4F5F7; color: #172B4D; font-weight: 600; padding: 8px 12px; text-align: left; border: 1px solid #DFE1E6; }
+  td { padding: 8px 12px; border: 1px solid #DFE1E6; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFBFC; }
+  /* Domain sections */
+  .domain-header { padding: 10px 16px; border-radius: 6px 6px 0 0; font-weight: 600; font-size: 15px; color: #fff; }
+  .pe-header { background: #403294; }
+  .ib-header { background: #0747A6; }
+  .alt-header { background: #006644; }
+  .domain-block { border: 1px solid #DFE1E6; border-radius: 6px; margin-bottom: 24px; overflow: hidden; }
+  .entity-table-wrap { overflow-x: auto; }
+  /* Core ontology */
+  .core-block { background: #EAE6FF; border-left: 4px solid #6554C0; border-radius: 4px; padding: 12px 16px; margin-bottom: 16px; }
+  .core-block h3 { margin: 0 0 6px; color: #403294; font-size: 14px; }
+  .core-block p { margin: 0; font-size: 13px; color: #344563; }
+  /* Attribute pills */
+  .attr-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .attr { display: inline-block; background: #F4F5F7; border: 1px solid #DFE1E6; border-radius: 3px; padding: 2px 7px; font-size: 12px; color: #344563; font-family: "SFMono-Regular", Consolas, monospace; }
+  /* Inheritance table */
+  .extends-from { font-size: 12px; color: #6B778C; font-style: italic; }
+  /* Collision warning */
+  .warning-box { background: #FFFAE6; border: 1px solid #FFE380; border-left: 4px solid #FFAB00; border-radius: 4px; padding: 12px 16px; margin: 16px 0; }
+  .warning-box h3 { color: #974F0C; margin: 0 0 8px; font-size: 14px; }
+  .warning-box table th { background: #FFF7D6; }
+  /* Badge */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .badge-core { background: #EAE6FF; color: #403294; }
+  .badge-pe { background: #EAE6FF; color: #403294; }
+  .badge-ib { background: #DEEBFF; color: #0747A6; }
+  .badge-alt { background: #E3FCEF; color: #006644; }
+  /* Info panel */
+  .info-panel { background: #DEEBFF; border-left: 4px solid #0052CC; border-radius: 4px; padding: 10px 14px; margin: 16px 0; font-size: 13px; color: #0747A6; }
+  code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; background: #F4F5F7; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>Business Term Ontology</h1>
+<p class="subtitle">Domains: Private Equity · Investment Banking · Alt Investments / Credit &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; Status: Draft</p>
+
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#overview">Ontology overview</a></li>
+    <li><a href="#levels">Level definitions (L1–L5)</a></li>
+    <li><a href="#core">Core ontology (shared concepts)</a></li>
+    <li><a href="#pe">Private equity — L3/L4 terms</a></li>
+    <li><a href="#ib">Investment banking — L3/L4 terms</a></li>
+    <li><a href="#alt">Alt investments / credit — L3/L4 terms</a></li>
+    <li><a href="#inheritance">Cross-domain term inheritance</a></li>
+    <li><a href="#collisions">Term collision register</a></li>
+    <li><a href="#governance">Governance notes</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════ 1. OVERVIEW ═══════════════════════════ -->
+<h2 id="overview">1. Ontology overview</h2>
+<p>This document defines the Business Term Ontology (BTO) for three financial services domains: Private Equity, Investment Banking, and Alternative Investments / Credit. The ontology provides a structured vocabulary that enables consistent data definitions, cross-domain interoperability, and a single source of truth for business terms used across systems, reports, and regulatory filings.</p>
+<p>The design follows an <strong>inheritance model</strong>: a shared core ontology defines concepts that exist in all domains. Each domain extends core concepts with domain-specific attributes, rather than redefining them. This eliminates ambiguity and reduces duplication.</p>
+<div class="info-panel">This document is intended for use by data governance teams, ontology engineers, and business analysts. The companion SKOS/Turtle file (<code>business-term-ontology.ttl</code>) provides the machine-readable representation suitable for import into ontology tools (Protégé, TopBraid, or a triplestore).</div>
+
+<!-- ═══════════════════════════ 2. LEVELS ═══════════════════════════ -->
+<h2 id="levels">2. Level definitions (L1–L5)</h2>
+<table>
+  <thead>
+    <tr><th>Level</th><th>Name</th><th>Description</th><th>Examples</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>L1</strong></td><td>Domain</td><td>The top-level industry vertical. Scopes all terms beneath it.</td><td>Private Equity, Investment Banking, Alt Investments, Pharma, Government</td></tr>
+    <tr><td><strong>L2</strong></td><td>Functional area</td><td>A major business function within a domain. Terms at L3+ are anchored to one or more functional areas.</td><td>Deal Sourcing, Fund Administration, Portfolio Management, Risk, Compliance</td></tr>
+    <tr><td><strong>L3</strong></td><td>Business concept / entity</td><td>A named, discrete thing the business manages, measures, or tracks. The primary unit of the ontology. Should map to an entity in a data model.</td><td>Fund, Deal, Portfolio Company, Capital Call, Loan, Tranche</td></tr>
+    <tr><td><strong>L4</strong></td><td>Attribute / measure</td><td>A property or metric that describes an L3 concept. Carries data type, unit, and calculation logic. Should map to a column or field in a data model.</td><td>IRR, NAV, Carry Rate, Spread (bps), Maturity Date, EBITDA</td></tr>
+    <tr><td><strong>L5</strong></td><td>Data element / code set</td><td>Leaf-level controlled vocabulary: enumerations, external identifiers, ISO codes, regulatory codes. Anchors L4 attributes to authoritative sources.</td><td>LEI (GLEIF), ISIN (ISO 6166), Credit Rating Grade (S&P/Moody's), ISO 4217 Currency</td></tr>
+  </tbody>
+</table>
+<p><strong>Cross-cutting layer:</strong> Certain L3 concepts (Party, Date, Currency, Geography, Document, Lifecycle Status) span all domains and functional areas. These are defined in the Core Ontology (section 3) and inherited by all domain extensions.</p>
+
+<!-- ═══════════════════════════ 3. CORE ═══════════════════════════ -->
+<h2 id="core">3. Core ontology — shared concepts</h2>
+<p>The following L3 concepts are defined once and inherited by all domains. Domain-specific extensions add attributes; they do not redefine the base concept.</p>
+
+<div class="core-block">
+  <h3>Party</h3>
+  <p><em>Any legal or natural person that participates in a transaction, relationship, or obligation.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">legalName</span><span class="attr">LEI</span><span class="attr">jurisdiction</span><span class="attr">partyType</span><span class="attr">regulatoryStatus</span><span class="attr">incorporationDate</span>
+  </div>
+</div>
+
+<div class="core-block">
+  <h3>Instrument</h3>
+  <p><em>A financial instrument or security issued by a Party and held or traded as an asset.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">instrumentType</span><span class="attr">ISIN</span><span class="attr">currency</span><span class="attr">issuer</span><span class="attr">issuanceDate</span><span class="attr">faceValue</span>
+  </div>
+</div>
+
+<div class="core-block">
+  <h3>Transaction</h3>
+  <p><em>A discrete economic or legal event between two or more Parties that transfers value, rights, or obligations.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">transactionId</span><span class="attr">transactionType</span><span class="attr">announcementDate</span><span class="attr">closeDate</span><span class="attr">dealValue</span><span class="attr">status</span><span class="attr">currency</span>
+  </div>
+</div>
+
+<div class="core-block">
+  <h3>Document</h3>
+  <p><em>A formal written record governing, evidencing, or describing a Transaction, Obligation, or Party relationship.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">documentType</span><span class="attr">version</span><span class="attr">effectiveDate</span><span class="attr">expiryDate</span><span class="attr">confidentialityLevel</span><span class="attr">signatories</span>
+  </div>
+</div>
+
+<div class="core-block">
+  <h3>Valuation</h3>
+  <p><em>A formal estimate of the economic value of an asset, instrument, or entity at a specific point in time.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">valuationDate</span><span class="attr">methodology</span><span class="attr">value</span><span class="attr">currency</span><span class="attr">preparer</span><span class="attr">approvedBy</span>
+  </div>
+</div>
+
+<div class="core-block">
+  <h3>Obligation</h3>
+  <p><em>A contractual commitment by one Party to perform an action or make a payment to another Party.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">obligationType</span><span class="attr">obligor</span><span class="attr">obligee</span><span class="attr">notional</span><span class="attr">maturity</span><span class="attr">seniority</span><span class="attr">currency</span>
+  </div>
+</div>
+
+<div class="core-block">
+  <h3>Event</h3>
+  <p><em>A discrete occurrence that changes the state of a Party, Instrument, Transaction, or Obligation.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">eventType</span><span class="attr">eventDate</span><span class="attr">affectedEntity</span><span class="attr">triggeredBy</span><span class="attr">effectiveDate</span>
+  </div>
+</div>
+
+<div class="core-block">
+  <h3>Geography</h3>
+  <p><em>A spatial reference used to scope jurisdiction, regulatory regime, or market classification.</em></p>
+  <div class="attr-wrap">
+    <span class="attr">country</span><span class="attr">region</span><span class="attr">jurisdiction</span><span class="attr">iso3166Code</span><span class="attr">regulatoryRegime</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 4. PE ═══════════════════════════ -->
+<h2 id="pe">4. Private equity — L3/L4 term definitions</h2>
+<p><span class="badge badge-pe">PE Domain</span> &nbsp; L2 functional areas: Deal Sourcing · Portfolio Management · Fund Administration · Investor Relations · Exit Management</p>
+
+<div class="domain-block">
+  <div class="domain-header pe-header">Fund</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>vintageYear</code></td><td>Integer (YYYY)</td><td>Year in which the fund held its first close and began investing.</td><td>ISO 8601</td></tr>
+      <tr><td><code>fundSize</code></td><td>Decimal (currency)</td><td>Total committed capital raised at final close.</td><td>ISO 4217 currency</td></tr>
+      <tr><td><code>carryRate</code></td><td>Decimal (%)</td><td>Carried interest percentage above the hurdle rate, typically 20%.</td><td>—</td></tr>
+      <tr><td><code>hurdleRate</code></td><td>Decimal (%)</td><td>Preferred return threshold LPs must receive before carry accrues.</td><td>—</td></tr>
+      <tr><td><code>managementFeePct</code></td><td>Decimal (%)</td><td>Annual management fee as a percentage of committed or invested capital.</td><td>—</td></tr>
+      <tr><td><code>fundTerm</code></td><td>Integer (years)</td><td>Contractual term of the fund from first close, excluding extensions.</td><td>—</td></tr>
+      <tr><td><code>gpCommitmentPct</code></td><td>Decimal (%)</td><td>GP's own capital commitment as a percentage of total fund size.</td><td>—</td></tr>
+      <tr><td><code>fundStrategy</code></td><td>Enum</td><td>Primary investment strategy: Buyout, Growth, Venture, Credit, Real Assets, etc.</td><td>Internal enum: FundStrategy</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header pe-header">Investment / deal</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>entryDate</code></td><td>Date</td><td>Date on which the fund first acquired an ownership stake.</td><td>ISO 8601</td></tr>
+      <tr><td><code>entryEV</code></td><td>Decimal (currency)</td><td>Enterprise value of the portfolio company at entry.</td><td>ISO 4217</td></tr>
+      <tr><td><code>entryEBITDAMultiple</code></td><td>Decimal (x)</td><td>EV / LTM EBITDA at entry date.</td><td>—</td></tr>
+      <tr><td><code>equityInvested</code></td><td>Decimal (currency)</td><td>Total equity capital deployed by the fund into this investment.</td><td>ISO 4217</td></tr>
+      <tr><td><code>ownershipPct</code></td><td>Decimal (%)</td><td>Fund's fully-diluted ownership percentage at the reporting date.</td><td>—</td></tr>
+      <tr><td><code>dealType</code></td><td>Enum</td><td>Buyout, Growth Equity, Minority, Add-on, Recapitalization, etc.</td><td>Internal enum: DealType</td></tr>
+      <tr><td><code>sector</code></td><td>Enum</td><td>Primary industry sector of the portfolio company.</td><td>GICS / SIC</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header pe-header">Portfolio company</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>revenueLTM</code></td><td>Decimal (currency)</td><td>Last twelve months revenue at the reporting date.</td><td>ISO 4217</td></tr>
+      <tr><td><code>ebitdaLTM</code></td><td>Decimal (currency)</td><td>Last twelve months EBITDA (earnings before interest, taxes, depreciation, amortisation).</td><td>ISO 4217</td></tr>
+      <tr><td><code>netDebt</code></td><td>Decimal (currency)</td><td>Total financial debt minus cash and cash equivalents.</td><td>ISO 4217</td></tr>
+      <tr><td><code>employeeCount</code></td><td>Integer</td><td>Full-time equivalent employee count at reporting date.</td><td>—</td></tr>
+      <tr><td><code>holdingPeriodYears</code></td><td>Decimal (years)</td><td>Elapsed time from entry date to current reporting date.</td><td>—</td></tr>
+      <tr><td><code>headquartersGeo</code></td><td>FK → Geography</td><td>Primary country of operations.</td><td>ISO 3166-1</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header pe-header">LP interest</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>committedCapital</code></td><td>Decimal (currency)</td><td>Total capital committed by the LP at fund close.</td><td>ISO 4217</td></tr>
+      <tr><td><code>unfundedCommitment</code></td><td>Decimal (currency)</td><td>Committed capital not yet called as of the reporting date.</td><td>ISO 4217</td></tr>
+      <tr><td><code>navCurrent</code></td><td>Decimal (currency)</td><td>LP's share of fund NAV at the reporting date.</td><td>ISO 4217</td></tr>
+      <tr><td><code>tvpi</code></td><td>Decimal (x)</td><td>Total Value to Paid-In: (NAV + distributions) / capital called.</td><td>—</td></tr>
+      <tr><td><code>dpi</code></td><td>Decimal (x)</td><td>Distributions to Paid-In: cumulative distributions / capital called.</td><td>—</td></tr>
+      <tr><td><code>irrNet</code></td><td>Decimal (%)</td><td>Net IRR to the LP after management fees and carried interest.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header pe-header">Exit</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>exitDate</code></td><td>Date</td><td>Date on which the fund fully or partially exited the investment.</td><td>ISO 8601</td></tr>
+      <tr><td><code>exitEV</code></td><td>Decimal (currency)</td><td>Enterprise value of the portfolio company at exit.</td><td>ISO 4217</td></tr>
+      <tr><td><code>exitRoute</code></td><td>Enum</td><td>Strategic Sale, Secondary, IPO, Recap, Write-off.</td><td>Internal enum: ExitRoute</td></tr>
+      <tr><td><code>realizedProceeds</code></td><td>Decimal (currency)</td><td>Total cash proceeds received by the fund upon exit.</td><td>ISO 4217</td></tr>
+      <tr><td><code>grossMOIC</code></td><td>Decimal (x)</td><td>Gross Multiple on Invested Capital: realized proceeds / equity invested.</td><td>—</td></tr>
+      <tr><td><code>grossIRR</code></td><td>Decimal (%)</td><td>Gross IRR before fees and carry.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 5. IB ═══════════════════════════ -->
+<h2 id="ib">5. Investment banking — L3/L4 term definitions</h2>
+<p><span class="badge badge-ib">IB Domain</span> &nbsp; L2 functional areas: M&amp;A Advisory · Capital Markets · Debt Advisory · Coverage · Fairness Opinions</p>
+
+<div class="domain-block">
+  <div class="domain-header ib-header">Mandate / engagement</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>mandateType</code></td><td>Enum</td><td>Sell-side M&amp;A, Buy-side M&amp;A, IPO, DCM, ECM, Restructuring, etc.</td><td>Internal enum: MandateType</td></tr>
+      <tr><td><code>engagementDate</code></td><td>Date</td><td>Date the engagement letter was signed.</td><td>ISO 8601</td></tr>
+      <tr><td><code>retainerAmount</code></td><td>Decimal (currency)</td><td>Upfront retainer fee agreed in the engagement letter.</td><td>ISO 4217</td></tr>
+      <tr><td><code>successFeePct</code></td><td>Decimal (%)</td><td>Success fee as a percentage of deal value, per the Lehman or modified Lehman formula.</td><td>—</td></tr>
+      <tr><td><code>exclusivityFlag</code></td><td>Boolean</td><td>Indicates whether the mandate grants exclusive advisory rights.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header ib-header">M&amp;A transaction</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>announcementDate</code></td><td>Date</td><td>Public announcement date of the transaction.</td><td>ISO 8601</td></tr>
+      <tr><td><code>closeDate</code></td><td>Date</td><td>Date all closing conditions were satisfied and transaction completed.</td><td>ISO 8601</td></tr>
+      <tr><td><code>dealValue</code></td><td>Decimal (currency)</td><td>Total consideration paid, including assumed debt.</td><td>ISO 4217</td></tr>
+      <tr><td><code>premiumToUnaffected</code></td><td>Decimal (%)</td><td>Offer premium over the target's unaffected share price (typically 20-day VWAP).</td><td>—</td></tr>
+      <tr><td><code>considerationType</code></td><td>Enum</td><td>Cash, Stock, Mixed, Earnout, etc.</td><td>Internal enum: ConsiderationType</td></tr>
+      <tr><td><code>synergyEstimate</code></td><td>Decimal (currency)</td><td>Management estimate of run-rate cost and/or revenue synergies.</td><td>ISO 4217</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header ib-header">Capital markets deal</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>securityType</code></td><td>Enum</td><td>Common Equity, Preferred, Investment-Grade Bond, High-Yield Bond, Convertible, etc.</td><td>CFI code (ISO 10962)</td></tr>
+      <tr><td><code>offeringSize</code></td><td>Decimal (currency)</td><td>Base deal size, excluding any overallotment option.</td><td>ISO 4217</td></tr>
+      <tr><td><code>pricingDate</code></td><td>Date</td><td>Date on which the offering price was set.</td><td>ISO 8601</td></tr>
+      <tr><td><code>issuePrice</code></td><td>Decimal</td><td>Price per share or per unit at which securities were issued.</td><td>—</td></tr>
+      <tr><td><code>underwritingSpread</code></td><td>Decimal (%)</td><td>Total underwriting discount as a percentage of gross proceeds.</td><td>—</td></tr>
+      <tr><td><code>greenshoeOption</code></td><td>Decimal (currency)</td><td>Size of the overallotment option (typically 15% of base deal).</td><td>ISO 4217</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header ib-header">Comparable company</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>evEBITDA</code></td><td>Decimal (x)</td><td>Enterprise Value / LTM EBITDA trading multiple.</td><td>—</td></tr>
+      <tr><td><code>evRevenue</code></td><td>Decimal (x)</td><td>Enterprise Value / LTM Revenue trading multiple.</td><td>—</td></tr>
+      <tr><td><code>priceEarnings</code></td><td>Decimal (x)</td><td>Share price / next-twelve-months EPS.</td><td>—</td></tr>
+      <tr><td><code>revenueGrowthPct</code></td><td>Decimal (%)</td><td>LTM revenue growth year-over-year.</td><td>—</td></tr>
+      <tr><td><code>ebitdaMarginPct</code></td><td>Decimal (%)</td><td>LTM EBITDA / LTM Revenue.</td><td>—</td></tr>
+      <tr><td><code>netDebtEBITDA</code></td><td>Decimal (x)</td><td>Net debt / LTM EBITDA leverage ratio.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header ib-header">Covenant</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>covenantType</code></td><td>Enum</td><td>Financial, Negative, Affirmative, Reporting, Change-of-Control.</td><td>Internal enum: CovenantType</td></tr>
+      <tr><td><code>threshold</code></td><td>Decimal</td><td>Numeric threshold that must not be breached (e.g. Net Debt / EBITDA ≤ 5.0x).</td><td>—</td></tr>
+      <tr><td><code>testFrequency</code></td><td>Enum</td><td>Quarterly, Semi-annual, Annual.</td><td>—</td></tr>
+      <tr><td><code>curePeriodDays</code></td><td>Integer (days)</td><td>Number of days the obligor has to remedy a covenant breach before an event of default is triggered.</td><td>—</td></tr>
+      <tr><td><code>complianceStatus</code></td><td>Enum</td><td>Compliant, Waiver Requested, Breached.</td><td>Internal enum: ComplianceStatus</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 6. ALT ═══════════════════════════ -->
+<h2 id="alt">6. Alt investments / credit — L3/L4 term definitions</h2>
+<p><span class="badge badge-alt">Alt Domain</span> &nbsp; L2 functional areas: Direct Lending · CLO Management · Real Assets · Distressed · Infrastructure · Hedge</p>
+
+<div class="domain-block">
+  <div class="domain-header alt-header">Credit instrument</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>instrumentType</code></td><td>Enum</td><td>Senior Secured, Senior Unsecured, Unitranche, Mezzanine, Second Lien, HY Bond.</td><td>CFI code (ISO 10962)</td></tr>
+      <tr><td><code>parValue</code></td><td>Decimal (currency)</td><td>Face / par value of the instrument.</td><td>ISO 4217</td></tr>
+      <tr><td><code>currentPricePctPar</code></td><td>Decimal (%)</td><td>Current market price expressed as a percentage of par value.</td><td>—</td></tr>
+      <tr><td><code>spreadBps</code></td><td>Integer (bps)</td><td>Credit spread over the reference rate (SOFR, EURIBOR, etc.) in basis points.</td><td>—</td></tr>
+      <tr><td><code>maturityDate</code></td><td>Date</td><td>Date on which the principal is due for repayment.</td><td>ISO 8601</td></tr>
+      <tr><td><code>seniority</code></td><td>Enum</td><td>First Lien, Second Lien, Mezzanine, Subordinated, Equity.</td><td>Internal enum: Seniority</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header alt-header">CLO / structured vehicle</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>trancheClass</code></td><td>Enum</td><td>AAA, AA, A, BBB, BB, B, Equity / Residual.</td><td>Credit Rating (S&amp;P / Moody's)</td></tr>
+      <tr><td><code>attachmentPointPct</code></td><td>Decimal (%)</td><td>Percentage of pool losses at which this tranche begins to absorb losses.</td><td>—</td></tr>
+      <tr><td><code>detachmentPointPct</code></td><td>Decimal (%)</td><td>Percentage of pool losses at which this tranche is fully exhausted.</td><td>—</td></tr>
+      <tr><td><code>walYears</code></td><td>Decimal (years)</td><td>Weighted average life of the tranche.</td><td>—</td></tr>
+      <tr><td><code>ocRatio</code></td><td>Decimal (x)</td><td>Overcollateralisation ratio: par value of assets / par value of notes.</td><td>—</td></tr>
+      <tr><td><code>icRatio</code></td><td>Decimal (x)</td><td>Interest coverage ratio: interest income / interest expense on notes.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header alt-header">Loan / facility</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>facilityType</code></td><td>Enum</td><td>Term Loan A, Term Loan B, Revolving Credit Facility, Delayed Draw, DDTL.</td><td>Internal enum: FacilityType</td></tr>
+      <tr><td><code>agentBank</code></td><td>FK → Party</td><td>Administrative agent responsible for coordinating the lending syndicate.</td><td>LEI</td></tr>
+      <tr><td><code>sofrSpreadBps</code></td><td>Integer (bps)</td><td>Spread over Secured Overnight Financing Rate in basis points.</td><td>—</td></tr>
+      <tr><td><code>pikToggle</code></td><td>Boolean</td><td>Indicates whether interest can be paid-in-kind rather than cash.</td><td>—</td></tr>
+      <tr><td><code>originalIssueDiscount</code></td><td>Decimal (%)</td><td>OID expressed as a percentage of par value at origination.</td><td>—</td></tr>
+      <tr><td><code>prepaymentPremium</code></td><td>Decimal (%)</td><td>Call protection premium applicable if the borrower repays early.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="domain-block">
+  <div class="domain-header alt-header">Distressed claim</div>
+  <div class="entity-table-wrap">
+  <table>
+    <thead><tr><th>Attribute (L4)</th><th>Data type</th><th>Description</th><th>L5 / code set</th></tr></thead>
+    <tbody>
+      <tr><td><code>faceValue</code></td><td>Decimal (currency)</td><td>Contractual face amount of the claim.</td><td>ISO 4217</td></tr>
+      <tr><td><code>purchasePrice</code></td><td>Decimal (% par)</td><td>Price paid by the fund to acquire the claim, expressed as % of face.</td><td>—</td></tr>
+      <tr><td><code>recoveryEstimatePct</code></td><td>Decimal (%)</td><td>Estimated recovery as a percentage of face value based on the restructuring plan or liquidation analysis.</td><td>—</td></tr>
+      <tr><td><code>caseStatus</code></td><td>Enum</td><td>Pre-Petition, Chapter 11 / Administration, Plan Confirmed, Liquidation.</td><td>Internal enum: CaseStatus</td></tr>
+      <tr><td><code>claimClass</code></td><td>Enum</td><td>Secured, Administrative, Priority Unsecured, General Unsecured, Equity.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 7. INHERITANCE ═══════════════════════════ -->
+<h2 id="inheritance">7. Cross-domain term inheritance</h2>
+<p>The table below shows how each domain extends core L3 concepts. The pattern is: <strong>Core concept + domain prefix + additional attributes</strong>. Never redefine the core concept — only extend it.</p>
+
+<table>
+  <thead>
+    <tr><th>Core concept</th><th>PE extension</th><th>IB extension</th><th>Alt / credit extension</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Party</strong></td>
+      <td>LP / GP<br><span class="extends-from">adds: committedCapital, lpTier, carryShare, coInvestRights</span></td>
+      <td>Client / counterparty<br><span class="extends-from">adds: coverageBanker, walletShare, relationshipTier</span></td>
+      <td>Borrower / issuer<br><span class="extends-from">adds: creditRating, totalLeverage, interestCoverage</span></td>
+    </tr>
+    <tr>
+      <td><strong>Instrument</strong></td>
+      <td>Fund interest<br><span class="extends-from">adds: vintageYear, hurdleRate, TVPI, DPI, irrNet</span></td>
+      <td>Security (ECM/DCM)<br><span class="extends-from">adds: offeringSize, issuePrice, underwritingSpread, greenshoe</span></td>
+      <td>Credit instrument<br><span class="extends-from">adds: spreadBps, OID, seniority, pikToggle</span></td>
+    </tr>
+    <tr>
+      <td><strong>Transaction</strong></td>
+      <td>PE deal<br><span class="extends-from">adds: entryMultiple, equityCheck, holdPeriod, exitRoute</span></td>
+      <td>M&amp;A / capital markets deal<br><span class="extends-from">adds: premiumToUnaffected, considerationType, synergyEstimate</span></td>
+      <td>Loan origination / assignment<br><span class="extends-from">adds: facilityType, agentBank, sofrSpread, OID</span></td>
+    </tr>
+    <tr>
+      <td><strong>Valuation</strong></td>
+      <td>NAV / portfolio co. valuation<br><span class="extends-from">adds: ebitdaMultiple, revenueMultiple, dcfInputs</span></td>
+      <td>Fairness opinion<br><span class="extends-from">adds: valuationRangeLow, valuationRangeHigh, boardApproval, compsSet</span></td>
+      <td>Mark-to-market / appraisal<br><span class="extends-from">adds: capRate, NOI, LTV, appraisalMethod</span></td>
+    </tr>
+    <tr>
+      <td><strong>Obligation</strong></td>
+      <td>Debt facility (port. co.)<br><span class="extends-from">adds: covenantPackage, leverageRatio, fixedChargeCoverage</span></td>
+      <td>Covenant<br><span class="extends-from">adds: covenantType, threshold, testFrequency, curePeriod</span></td>
+      <td>Loan tranche<br><span class="extends-from">adds: sofrSpread, pikToggle, attachmentPoint, ocRatio</span></td>
+    </tr>
+    <tr>
+      <td><strong>Event</strong></td>
+      <td>Capital call / distribution<br><span class="extends-from">adds: callAmount, waterfallTier, returnOfCapitalFlag</span></td>
+      <td>Deal milestone<br><span class="extends-from">adds: milestoneType, regulatoryApproval, HSR flag</span></td>
+      <td>Credit event<br><span class="extends-from">adds: covenantBreachType, curePeriod, defaultFlag</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ═══════════════════════════ 8. COLLISIONS ═══════════════════════════ -->
+<h2 id="collisions">8. Term collision register</h2>
+<p>The following terms have the same surface name but materially different meanings across domains. Each must be implemented as a <strong>domain-scoped subtype</strong> — not as a single shared term with a description note. Using the same term for different calculations is a data quality risk.</p>
+
+<div class="warning-box">
+  <h3>Term collision register — action required</h3>
+  <table>
+    <thead><tr><th>Term</th><th>PE meaning</th><th>IB meaning</th><th>Alt / credit meaning</th><th>Resolution</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Transaction</strong></td>
+        <td>Acquisition of a portfolio company</td>
+        <td>M&amp;A deal or capital markets offering</td>
+        <td>Loan origination or secondary assignment</td>
+        <td>Use subtype: <code>PE:Deal</code>, <code>IB:Transaction</code>, <code>Alt:LoanOrigination</code></td>
+      </tr>
+      <tr>
+        <td><strong>Leverage</strong></td>
+        <td>Net Debt / EBITDA at portfolio company</td>
+        <td>Net Debt / EBITDA of target in M&amp;A comps</td>
+        <td>Total Debt / Assets or notional / NAV (hedge)</td>
+        <td>Always qualify: <code>PE:LeverageRatio</code> vs <code>Alt:GrossLeverage</code></td>
+      </tr>
+      <tr>
+        <td><strong>Return</strong></td>
+        <td>IRR or MOIC (cash-on-cash)</td>
+        <td>Total shareholder return (price + dividend)</td>
+        <td>Yield-to-maturity or total return (credit)</td>
+        <td>Use: <code>PE:NetIRR</code>, <code>IB:TSR</code>, <code>Alt:YTM</code></td>
+      </tr>
+      <tr>
+        <td><strong>Maturity</strong></td>
+        <td>Fund term (years from first close)</td>
+        <td>Bond maturity / legal final maturity</td>
+        <td>Loan tenor or weighted average life</td>
+        <td>Use: <code>PE:FundTerm</code>, <code>IB:LegalMaturity</code>, <code>Alt:LoanTenor</code></td>
+      </tr>
+      <tr>
+        <td><strong>Tranche</strong></td>
+        <td>Debt tranche in LBO capital structure</td>
+        <td>Offering tranche in a bookbuild</td>
+        <td>CLO note class (AAA, AA, etc.)</td>
+        <td>Use: <code>PE:DebtTranche</code>, <code>IB:OfferingTranche</code>, <code>Alt:CLOTranche</code></td>
+      </tr>
+      <tr>
+        <td><strong>Coverage</strong></td>
+        <td>Interest coverage (EBITDA / interest)</td>
+        <td>Coverage banker (relationship coverage)</td>
+        <td>Interest coverage ratio or OC/IC test</td>
+        <td>Use: <code>PE:InterestCoverage</code>, <code>IB:CoverageGroup</code>, <code>Alt:ICRatio</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════ 9. GOVERNANCE ═══════════════════════════ -->
+<h2 id="governance">9. Governance notes</h2>
+
+<h3>Versioning</h3>
+<p>This ontology follows semantic versioning (MAJOR.MINOR.PATCH). Breaking changes to core L3 concepts require a MAJOR version increment and sign-off from the Data Governance Committee. Adding new domain-specific L4 attributes is a MINOR increment. Correcting descriptions or L5 mappings is a PATCH.</p>
+
+<h3>Term request process</h3>
+<p>New term proposals should be submitted via the Data Governance Jira project with: proposed term name, domain, level (L3 or L4), definition, data type, and proposed L5/code set mapping. Proposals are reviewed at the bi-weekly Ontology Working Group meeting.</p>
+
+<h3>Authoritative identifiers (L5)</h3>
+<table>
+  <thead><tr><th>Code set</th><th>Authority</th><th>Scope</th></tr></thead>
+  <tbody>
+    <tr><td>LEI</td><td>GLEIF (Global LEI Foundation)</td><td>Legal entity identifier — used on all Party records</td></tr>
+    <tr><td>ISIN</td><td>ISO 6166 / national numbering agencies</td><td>Instrument identifier — used on all Instrument records</td></tr>
+    <tr><td>ISO 4217</td><td>ISO</td><td>Currency codes — used on all monetary attributes</td></tr>
+    <tr><td>ISO 3166-1</td><td>ISO</td><td>Country codes — used on all Geography records</td></tr>
+    <tr><td>GICS</td><td>MSCI / S&amp;P</td><td>Sector classification for portfolio companies and comps</td></tr>
+    <tr><td>CFI code</td><td>ISO 10962</td><td>Classification of Financial Instruments — instrument type</td></tr>
+    <tr><td>Credit rating</td><td>S&amp;P, Moody's, Fitch</td><td>Used on Borrower (creditRating) and CLO tranche class</td></tr>
+  </tbody>
+</table>
+
+<h3>Related artefacts</h3>
+<ul>
+  <li><code>business-term-ontology.ttl</code> — SKOS/Turtle machine-readable representation</li>
+  <li>Data Dictionary (Confluence: Data Governance / Data Dictionary)</li>
+  <li>Logical Data Model (Confluence: Architecture / Data Models)</li>
+</ul>
+
+<hr style="margin:32px 0; border:none; border-top:1px solid #DFE1E6;">
+<p style="font-size:12px; color:#6B778C;">Business Term Ontology v1.0 · Draft · Generated for internal review · Not for external distribution</p>
+
+</body>
+</html>

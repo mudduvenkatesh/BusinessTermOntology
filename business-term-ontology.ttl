@@ -1,0 +1,769 @@
+# =============================================================================
+#  Business Term Ontology — SKOS Concept Scheme
+#  Format:    Turtle (text/turtle)
+#  Standard:  SKOS (Simple Knowledge Organization System) — W3C Recommendation
+#  Version:   1.0
+#  Domains:   Private Equity · Investment Banking · Alt Investments / Credit
+#
+#  Import into: Protégé, TopBraid Composer, GraphDB, Apache Jena, SPARQL endpoint
+#  Namespace:   https://ontology.example.com/bto/
+#
+#  Conventions used:
+#    skos:ConceptScheme  — the top-level scheme container
+#    skos:Concept        — every term (L1–L5)
+#    skos:broader        — parent → child (L1→L2→L3→L4→L5)
+#    skos:narrower       — child → parent (inverse, redundant but explicit)
+#    skos:related        — cross-domain relationships (non-hierarchical)
+#    skos:exactMatch     — maps to an external standard (LEI, ISIN, ISO codes)
+#    skos:definition     — canonical one-sentence definition
+#    skos:scopeNote      — usage guidance, disambiguation
+#    skos:example        — concrete examples
+#    skos:editorialNote  — governance / data team notes
+#    skos:altLabel       — synonyms and abbreviations
+# =============================================================================
+
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix bto:   <https://ontology.example.com/bto/> .
+@prefix btoa:  <https://ontology.example.com/bto/attr/> .
+
+
+# =============================================================================
+#  CONCEPT SCHEME
+# =============================================================================
+
+bto:BusinessTermOntology a skos:ConceptScheme ;
+    dct:title        "Business Term Ontology — PE · IB · Alt Investments" ;
+    dct:description  "A SKOS concept taxonomy defining business terms across Private Equity, Investment Banking, and Alternative Investments / Credit domains. Structured in five levels: Domain (L1), Functional Area (L2), Business Concept/Entity (L3), Attribute/Measure (L4), and Data Element/Code Set (L5)." ;
+    dct:creator      "Data Governance Team" ;
+    dct:created      "2025-01-01"^^xsd:date ;
+    dct:modified     "2025-01-01"^^xsd:date ;
+    owl:versionInfo  "1.0" ;
+    skos:hasTopConcept
+        bto:CoreOntology ,
+        bto:PrivateEquityDomain ,
+        bto:InvestmentBankingDomain ,
+        bto:AltInvestmentsDomain .
+
+
+# =============================================================================
+#  L1 — DOMAINS
+# =============================================================================
+
+bto:CoreOntology a skos:Concept ;
+    skos:prefLabel    "Core ontology"@en ;
+    skos:altLabel     "Shared concepts"@en , "Cross-domain core"@en ;
+    skos:definition   "The set of L3 business concepts that are common to all financial services domains and must be defined once and inherited by domain-specific extensions."@en ;
+    skos:topConceptOf bto:BusinessTermOntology ;
+    skos:narrower
+        bto:Party , bto:Instrument , bto:Transaction ,
+        bto:Document , bto:Valuation , bto:Obligation ,
+        bto:Event , bto:Geography .
+
+bto:PrivateEquityDomain a skos:Concept ;
+    skos:prefLabel    "Private equity"@en ;
+    skos:altLabel     "PE"@en ;
+    skos:definition   "The domain covering the acquisition, management, and disposition of privately-held companies and assets by investment funds on behalf of limited partners."@en ;
+    skos:topConceptOf bto:BusinessTermOntology ;
+    skos:narrower
+        bto:PE_FunctionalArea_DealSourcing ,
+        bto:PE_FunctionalArea_PortfolioMgmt ,
+        bto:PE_FunctionalArea_FundAdmin ,
+        bto:PE_FunctionalArea_InvestorRelations ,
+        bto:PE_FunctionalArea_ExitMgmt .
+
+bto:InvestmentBankingDomain a skos:Concept ;
+    skos:prefLabel    "Investment banking"@en ;
+    skos:altLabel     "IB"@en ;
+    skos:definition   "The domain covering advisory services for mergers and acquisitions, capital markets origination, underwriting, and related financial transactions for corporate clients."@en ;
+    skos:topConceptOf bto:BusinessTermOntology ;
+    skos:narrower
+        bto:IB_FunctionalArea_MandA ,
+        bto:IB_FunctionalArea_CapitalMarkets ,
+        bto:IB_FunctionalArea_DebtAdvisory ,
+        bto:IB_FunctionalArea_Coverage .
+
+bto:AltInvestmentsDomain a skos:Concept ;
+    skos:prefLabel    "Alt investments / credit"@en ;
+    skos:altLabel     "Alt"@en , "Alternative investments"@en , "Credit"@en ;
+    skos:definition   "The domain covering alternative investment strategies including direct lending, CLO management, real assets, distressed debt, infrastructure, and hedge funds."@en ;
+    skos:topConceptOf bto:BusinessTermOntology ;
+    skos:narrower
+        bto:Alt_FunctionalArea_DirectLending ,
+        bto:Alt_FunctionalArea_CLO ,
+        bto:Alt_FunctionalArea_RealAssets ,
+        bto:Alt_FunctionalArea_Distressed ,
+        bto:Alt_FunctionalArea_Infrastructure .
+
+
+# =============================================================================
+#  L2 — FUNCTIONAL AREAS
+# =============================================================================
+
+# --- PE Functional Areas ---
+
+bto:PE_FunctionalArea_DealSourcing a skos:Concept ;
+    skos:prefLabel  "Deal sourcing"@en ;
+    skos:definition "The PE functional area covering origination, screening, and pipeline management for potential investments."@en ;
+    skos:broader    bto:PrivateEquityDomain ;
+    skos:narrower   bto:PE_Investment .
+
+bto:PE_FunctionalArea_PortfolioMgmt a skos:Concept ;
+    skos:prefLabel  "Portfolio management"@en ;
+    skos:definition "The PE functional area covering ongoing oversight, value creation, and monitoring of portfolio companies."@en ;
+    skos:broader    bto:PrivateEquityDomain ;
+    skos:narrower   bto:PE_PortfolioCompany , bto:PE_DebtFacility .
+
+bto:PE_FunctionalArea_FundAdmin a skos:Concept ;
+    skos:prefLabel  "Fund administration"@en ;
+    skos:definition "The PE functional area covering fund accounting, capital calls, distributions, NAV reporting, and waterfall calculations."@en ;
+    skos:broader    bto:PrivateEquityDomain ;
+    skos:narrower   bto:PE_Fund , bto:PE_CapitalCall , bto:PE_Distribution .
+
+bto:PE_FunctionalArea_InvestorRelations a skos:Concept ;
+    skos:prefLabel  "Investor relations"@en ;
+    skos:definition "The PE functional area covering LP communications, reporting, and capital account management."@en ;
+    skos:broader    bto:PrivateEquityDomain ;
+    skos:narrower   bto:PE_LPInterest .
+
+bto:PE_FunctionalArea_ExitMgmt a skos:Concept ;
+    skos:prefLabel  "Exit management"@en ;
+    skos:definition "The PE functional area covering the preparation, execution, and realisation of investment exits."@en ;
+    skos:broader    bto:PrivateEquityDomain ;
+    skos:narrower   bto:PE_Exit .
+
+# --- IB Functional Areas ---
+
+bto:IB_FunctionalArea_MandA a skos:Concept ;
+    skos:prefLabel  "M&A advisory"@en ;
+    skos:altLabel   "Mergers and acquisitions"@en ;
+    skos:definition "The IB functional area covering sell-side and buy-side advisory mandates for mergers, acquisitions, divestitures, and restructurings."@en ;
+    skos:broader    bto:InvestmentBankingDomain ;
+    skos:narrower   bto:IB_Mandate , bto:IB_MandATransaction , bto:IB_FairnessOpinion , bto:IB_ComparableCompany .
+
+bto:IB_FunctionalArea_CapitalMarkets a skos:Concept ;
+    skos:prefLabel  "Capital markets"@en ;
+    skos:altLabel   "ECM"@en , "DCM"@en ;
+    skos:definition "The IB functional area covering equity capital markets (IPOs, follow-ons, convertibles) and debt capital markets (investment-grade and high-yield bond issuance)."@en ;
+    skos:broader    bto:InvestmentBankingDomain ;
+    skos:narrower   bto:IB_CapitalMarketsDeal , bto:IB_Rating .
+
+bto:IB_FunctionalArea_DebtAdvisory a skos:Concept ;
+    skos:prefLabel  "Debt advisory"@en ;
+    skos:definition "The IB functional area covering leveraged finance, loan syndication, and covenant structuring."@en ;
+    skos:broader    bto:InvestmentBankingDomain ;
+    skos:narrower   bto:IB_Covenant .
+
+bto:IB_FunctionalArea_Coverage a skos:Concept ;
+    skos:prefLabel  "Coverage"@en ;
+    skos:definition "The IB functional area managing client relationships, wallet share tracking, and mandate origination."@en ;
+    skos:broader    bto:InvestmentBankingDomain .
+
+# --- Alt Functional Areas ---
+
+bto:Alt_FunctionalArea_DirectLending a skos:Concept ;
+    skos:prefLabel  "Direct lending"@en ;
+    skos:definition "The Alt functional area covering origination and management of bilateral and club loans to middle-market companies."@en ;
+    skos:broader    bto:AltInvestmentsDomain ;
+    skos:narrower   bto:Alt_CreditInstrument , bto:Alt_Loan .
+
+bto:Alt_FunctionalArea_CLO a skos:Concept ;
+    skos:prefLabel  "CLO management"@en ;
+    skos:altLabel   "Collateralised Loan Obligation"@en ;
+    skos:definition "The Alt functional area covering the structuring, issuance, and management of collateralised loan obligations."@en ;
+    skos:broader    bto:AltInvestmentsDomain ;
+    skos:narrower   bto:Alt_CLO .
+
+bto:Alt_FunctionalArea_RealAssets a skos:Concept ;
+    skos:prefLabel  "Real assets"@en ;
+    skos:definition "The Alt functional area covering real estate, infrastructure, and natural resources investments."@en ;
+    skos:broader    bto:AltInvestmentsDomain ;
+    skos:narrower   bto:Alt_RealAsset .
+
+bto:Alt_FunctionalArea_Distressed a skos:Concept ;
+    skos:prefLabel  "Distressed"@en ;
+    skos:altLabel   "Distressed debt"@en , "Special situations"@en ;
+    skos:definition "The Alt functional area covering investments in the debt or equity of financially stressed or insolvent companies."@en ;
+    skos:broader    bto:AltInvestmentsDomain ;
+    skos:narrower   bto:Alt_DistressedClaim .
+
+bto:Alt_FunctionalArea_Infrastructure a skos:Concept ;
+    skos:prefLabel  "Infrastructure"@en ;
+    skos:definition "The Alt functional area covering investments in infrastructure assets such as energy, transport, utilities, and digital infrastructure."@en ;
+    skos:broader    bto:AltInvestmentsDomain ;
+    skos:narrower   bto:Alt_InfrastructureAsset .
+
+
+# =============================================================================
+#  L3 — CORE CONCEPTS (shared, inherited by all domains)
+# =============================================================================
+
+bto:Party a skos:Concept ;
+    skos:prefLabel    "Party"@en ;
+    skos:altLabel     "Legal entity"@en , "Counterparty"@en ;
+    skos:definition   "Any legal or natural person that participates in a transaction, relationship, or obligation. The base concept extended by LP, GP, Borrower, Client, and Issuer in domain-specific ontologies."@en ;
+    skos:scopeNote    "Domain extensions must use skos:broader to reference bto:Party. Do not redefine this concept in a domain namespace."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:legalName , btoa:LEI , btoa:jurisdiction , btoa:partyType , btoa:regulatoryStatus ;
+    skos:related      bto:IB_Client , bto:PE_LP , bto:Alt_Borrower ;
+    skos:exactMatch   <https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei> .
+
+bto:Instrument a skos:Concept ;
+    skos:prefLabel    "Instrument"@en ;
+    skos:altLabel     "Financial instrument"@en , "Security"@en ;
+    skos:definition   "A financial instrument or security issued by a Party and held or traded as an asset."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:instrumentType , btoa:ISIN , btoa:currency , btoa:issuer , btoa:issuanceDate , btoa:faceValue ;
+    skos:related      bto:PE_FundInterest , bto:IB_CapitalMarketsDeal , bto:Alt_CreditInstrument ;
+    skos:exactMatch   <https://www.iso.org/standard/44811.html> .
+
+bto:Transaction a skos:Concept ;
+    skos:prefLabel    "Transaction"@en ;
+    skos:definition   "A discrete economic or legal event between two or more Parties that transfers value, rights, or obligations."@en ;
+    skos:scopeNote    "This is a collision term. In PE context use PE:Deal; in IB use IB:MandATransaction or IB:CapitalMarketsDeal; in Alt use Alt:LoanOrigination. Never use the bare term 'Transaction' without a domain prefix in a data model."@en ;
+    skos:editorialNote "COLLISION TERM — see section 8 of the HTML documentation for resolution guidance."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:transactionId , btoa:transactionType , btoa:announcementDate , btoa:closeDate , btoa:dealValue , btoa:status .
+
+bto:Document a skos:Concept ;
+    skos:prefLabel    "Document"@en ;
+    skos:altLabel     "Agreement"@en , "Contract"@en ;
+    skos:definition   "A formal written record governing, evidencing, or describing a Transaction, Obligation, or Party relationship."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:documentType , btoa:version , btoa:effectiveDate , btoa:expiryDate , btoa:confidentialityLevel , btoa:signatories .
+
+bto:Valuation a skos:Concept ;
+    skos:prefLabel    "Valuation"@en ;
+    skos:altLabel     "Mark"@en , "Fair value"@en ;
+    skos:definition   "A formal estimate of the economic value of an asset, instrument, or entity at a specific point in time."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:valuationDate , btoa:methodology , btoa:value , btoa:currency , btoa:preparer , btoa:approvedBy .
+
+bto:Obligation a skos:Concept ;
+    skos:prefLabel    "Obligation"@en ;
+    skos:altLabel     "Commitment"@en , "Liability"@en ;
+    skos:definition   "A contractual commitment by one Party to perform an action or make a payment to another Party."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:obligationType , btoa:obligor , btoa:obligee , btoa:notional , btoa:maturity , btoa:seniority , btoa:currency .
+
+bto:Event a skos:Concept ;
+    skos:prefLabel    "Event"@en ;
+    skos:altLabel     "Corporate action"@en , "Business event"@en ;
+    skos:definition   "A discrete occurrence that changes the state of a Party, Instrument, Transaction, or Obligation."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:eventType , btoa:eventDate , btoa:affectedEntity , btoa:triggeredBy , btoa:effectiveDate .
+
+bto:Geography a skos:Concept ;
+    skos:prefLabel    "Geography"@en ;
+    skos:altLabel     "Location"@en , "Jurisdiction"@en ;
+    skos:definition   "A spatial reference used to scope jurisdiction, regulatory regime, or market classification."@en ;
+    skos:broader      bto:CoreOntology ;
+    skos:narrower     btoa:country , btoa:region , btoa:jurisdiction , btoa:iso3166Code , btoa:regulatoryRegime ;
+    skos:exactMatch   <https://www.iso.org/iso-3166-country-codes.html> .
+
+
+# =============================================================================
+#  L3 — PRIVATE EQUITY CONCEPTS
+# =============================================================================
+
+bto:PE_Fund a skos:Concept ;
+    skos:prefLabel    "Fund"@en ;
+    skos:altLabel     "PE fund"@en , "Commingled fund"@en ;
+    skos:definition   "A pooled investment vehicle that raises committed capital from limited partners and deploys it into a portfolio of private investments on their behalf."@en ;
+    skos:broader      bto:PE_FunctionalArea_FundAdmin ;
+    skos:narrower
+        btoa:vintageYear , btoa:fundSize , btoa:carryRate ,
+        btoa:hurdleRate , btoa:managementFeePct ,
+        btoa:fundTerm , btoa:gpCommitmentPct , btoa:fundStrategy .
+
+bto:PE_Investment a skos:Concept ;
+    skos:prefLabel    "Investment"@en ;
+    skos:altLabel     "PE deal"@en , "Platform deal"@en ;
+    skos:definition   "A specific equity or equity-linked investment made by a PE fund into a portfolio company."@en ;
+    skos:scopeNote    "Distinguishable from bto:Transaction (the broader core concept) by PE-specific attributes: entry multiple, equity check, ownership stake."@en ;
+    skos:broader      bto:PE_FunctionalArea_DealSourcing ;
+    skos:narrower
+        btoa:entryDate , btoa:entryEV , btoa:entryEBITDAMultiple ,
+        btoa:equityInvested , btoa:ownershipPct , btoa:dealType , btoa:sector ;
+    skos:related      bto:Transaction .
+
+bto:PE_PortfolioCompany a skos:Concept ;
+    skos:prefLabel    "Portfolio company"@en ;
+    skos:altLabel     "PortCo"@en ;
+    skos:definition   "A company in which a PE fund has an active ownership stake, subject to ongoing monitoring and value creation initiatives."@en ;
+    skos:broader      bto:PE_FunctionalArea_PortfolioMgmt ;
+    skos:narrower
+        btoa:revenueLTM , btoa:ebitdaLTM , btoa:netDebt ,
+        btoa:employeeCount , btoa:holdingPeriodYears , btoa:headquartersGeo ;
+    skos:related      bto:Party .
+
+bto:PE_CapitalCall a skos:Concept ;
+    skos:prefLabel    "Capital call"@en ;
+    skos:altLabel     "Drawdown"@en ;
+    skos:definition   "A formal notice issued by the GP to LPs requiring them to contribute a specified amount of their committed but uncalled capital."@en ;
+    skos:broader      bto:PE_FunctionalArea_FundAdmin ;
+    skos:narrower
+        btoa:callDate , btoa:amountCalled , btoa:cumulativeCalled ,
+        btoa:callPurpose , btoa:lpNoticePeriod ;
+    skos:related      bto:Event .
+
+bto:PE_Distribution a skos:Concept ;
+    skos:prefLabel    "Distribution"@en ;
+    skos:definition   "A cash payment made by the fund to LPs from realised proceeds, dividends, or recapitalisations."@en ;
+    skos:broader      bto:PE_FunctionalArea_FundAdmin ;
+    skos:narrower
+        btoa:distributionDate , btoa:dpi ,
+        btoa:waterfallTier , btoa:carryAmount , btoa:returnOfCapitalFlag ;
+    skos:related      bto:Event .
+
+bto:PE_LPInterest a skos:Concept ;
+    skos:prefLabel    "LP interest"@en ;
+    skos:altLabel     "Limited partner interest"@en ;
+    skos:definition   "The contractual right of a limited partner to their pro-rata share of fund NAV, distributions, and carry allocations."@en ;
+    skos:broader      bto:PE_FunctionalArea_InvestorRelations ;
+    skos:narrower
+        btoa:committedCapital , btoa:unfundedCommitment ,
+        btoa:navCurrent , btoa:tvpi , btoa:dpi , btoa:irrNet ;
+    skos:related      bto:Instrument .
+
+bto:PE_Exit a skos:Concept ;
+    skos:prefLabel    "Exit"@en ;
+    skos:altLabel     "Realisation"@en , "Divestiture"@en ;
+    skos:definition   "The full or partial sale of a PE fund's ownership stake in a portfolio company, resulting in the return of capital to the fund."@en ;
+    skos:broader      bto:PE_FunctionalArea_ExitMgmt ;
+    skos:narrower
+        btoa:exitDate , btoa:exitEV , btoa:exitRoute ,
+        btoa:realizedProceeds , btoa:grossMOIC , btoa:grossIRR ;
+    skos:related      bto:Transaction .
+
+bto:PE_DebtFacility a skos:Concept ;
+    skos:prefLabel    "Debt facility"@en ;
+    skos:altLabel     "LBO financing"@en ;
+    skos:definition   "A loan facility at the portfolio company level used to finance the acquisition or recapitalisation of the company."@en ;
+    skos:broader      bto:PE_FunctionalArea_PortfolioMgmt ;
+    skos:narrower
+        btoa:facilityType , btoa:commitmentAmount , btoa:outstandingBalance ,
+        btoa:maturityDate , btoa:spreadBps , btoa:covenantPackage ;
+    skos:related      bto:Obligation .
+
+bto:PE_LP a skos:Concept ;
+    skos:prefLabel    "Limited partner"@en ;
+    skos:altLabel     "LP"@en ;
+    skos:definition   "An investor in a PE fund whose liability is limited to their committed capital and who does not participate in fund management."@en ;
+    skos:broader      bto:Party ;
+    skos:scopeNote    "PE-domain extension of bto:Party. Inherits all core Party attributes and adds LP-specific fields."@en ;
+    skos:narrower     btoa:committedCapital , btoa:lpTier , btoa:carryShare , btoa:coInvestRights .
+
+bto:PE_FundInterest a skos:Concept ;
+    skos:prefLabel    "Fund interest"@en ;
+    skos:broader      bto:Instrument ;
+    skos:scopeNote    "PE-domain extension of bto:Instrument."@en ;
+    skos:narrower     btoa:vintageYear , btoa:hurdleRate , btoa:tvpi , btoa:dpi , btoa:irrNet .
+
+
+# =============================================================================
+#  L3 — INVESTMENT BANKING CONCEPTS
+# =============================================================================
+
+bto:IB_Mandate a skos:Concept ;
+    skos:prefLabel    "Mandate"@en ;
+    skos:altLabel     "Engagement"@en , "Advisory mandate"@en ;
+    skos:definition   "A formal agreement by which a client retains the bank to provide advisory or underwriting services for a specific transaction."@en ;
+    skos:broader      bto:IB_FunctionalArea_MandA ;
+    skos:narrower
+        btoa:mandateType , btoa:engagementDate ,
+        btoa:retainerAmount , btoa:successFeePct , btoa:exclusivityFlag ;
+    skos:related      bto:Document .
+
+bto:IB_MandATransaction a skos:Concept ;
+    skos:prefLabel    "M&A transaction"@en ;
+    skos:altLabel     "Deal"@en , "Acquisition"@en ;
+    skos:definition   "A transaction in which a client acquires, merges with, or divests a company or business unit, with the bank acting as financial advisor."@en ;
+    skos:scopeNote    "IB-domain extension of bto:Transaction. Do not use bto:Transaction directly in IB data models."@en ;
+    skos:broader      bto:IB_FunctionalArea_MandA ;
+    skos:narrower
+        btoa:announcementDate , btoa:closeDate , btoa:dealValue ,
+        btoa:premiumToUnaffected , btoa:considerationType , btoa:synergyEstimate ;
+    skos:related      bto:Transaction .
+
+bto:IB_FairnessOpinion a skos:Concept ;
+    skos:prefLabel    "Fairness opinion"@en ;
+    skos:definition   "A formal written opinion by the bank addressed to the client's board of directors attesting that the financial terms of a transaction are fair from a financial point of view."@en ;
+    skos:broader      bto:IB_FunctionalArea_MandA ;
+    skos:narrower
+        btoa:opinionDate , btoa:valuationRangeLow , btoa:valuationRangeHigh ,
+        btoa:methodologiesUsed , btoa:boardApprovalDate ;
+    skos:related      bto:Valuation , bto:Document .
+
+bto:IB_CapitalMarketsDeal a skos:Concept ;
+    skos:prefLabel    "Capital markets deal"@en ;
+    skos:altLabel     "Offering"@en , "Issuance"@en ;
+    skos:definition   "A public or private offering of equity or debt securities by the bank on behalf of an issuer client."@en ;
+    skos:broader      bto:IB_FunctionalArea_CapitalMarkets ;
+    skos:narrower
+        btoa:securityType , btoa:offeringSize , btoa:pricingDate ,
+        btoa:issuePrice , btoa:underwritingSpread , btoa:greenshoeOption ;
+    skos:related      bto:Instrument , bto:Transaction .
+
+bto:IB_ComparableCompany a skos:Concept ;
+    skos:prefLabel    "Comparable company"@en ;
+    skos:altLabel     "Trading comp"@en , "Public comp"@en ;
+    skos:definition   "A publicly-traded company used as a benchmark in relative valuation analysis to derive implied trading multiples for a target or client."@en ;
+    skos:broader      bto:IB_FunctionalArea_MandA ;
+    skos:narrower
+        btoa:evEBITDA , btoa:evRevenue , btoa:priceEarnings ,
+        btoa:revenueGrowthPct , btoa:ebitdaMarginPct , btoa:netDebtEBITDA ;
+    skos:related      bto:Valuation .
+
+bto:IB_Rating a skos:Concept ;
+    skos:prefLabel    "Credit rating"@en ;
+    skos:altLabel     "Issuer rating"@en ;
+    skos:definition   "A formal assessment by a recognised credit rating agency of an issuer's ability to meet its financial obligations."@en ;
+    skos:broader      bto:IB_FunctionalArea_CapitalMarkets ;
+    skos:narrower     btoa:ratingAgency , btoa:ratingGrade , btoa:ratingOutlook , btoa:ratingDate , btoa:watchStatus .
+
+bto:IB_Covenant a skos:Concept ;
+    skos:prefLabel    "Covenant"@en ;
+    skos:altLabel     "Debt covenant"@en ;
+    skos:definition   "A contractual restriction or obligation imposed on a borrower in a loan or bond agreement, breach of which constitutes an event of default."@en ;
+    skos:scopeNote    "COLLISION TERM: 'Covenant' in IB refers to the legal construct in a credit agreement. In PE, it also refers to compliance tests at portfolio company level. Use bto:IB_Covenant and bto:PE_DebtFacility.covenantPackage accordingly."@en ;
+    skos:broader      bto:IB_FunctionalArea_DebtAdvisory ;
+    skos:narrower
+        btoa:covenantType , btoa:threshold , btoa:testFrequency ,
+        btoa:curePeriodDays , btoa:complianceStatus ;
+    skos:related      bto:Obligation .
+
+bto:IB_Client a skos:Concept ;
+    skos:prefLabel    "Client"@en ;
+    skos:altLabel     "Coverage client"@en ;
+    skos:definition   "A corporate or institutional entity that has an advisory or capital markets relationship with the bank."@en ;
+    skos:broader      bto:Party ;
+    skos:scopeNote    "IB-domain extension of bto:Party."@en ;
+    skos:narrower     btoa:coverageBanker , btoa:walletShare , btoa:relationshipTier .
+
+
+# =============================================================================
+#  L3 — ALT INVESTMENTS / CREDIT CONCEPTS
+# =============================================================================
+
+bto:Alt_CreditInstrument a skos:Concept ;
+    skos:prefLabel    "Credit instrument"@en ;
+    skos:altLabel     "Loan"@en , "Bond"@en , "Note"@en ;
+    skos:definition   "A debt security or loan representing an obligation of a borrower to repay principal and interest to the lender."@en ;
+    skos:broader      bto:Alt_FunctionalArea_DirectLending ;
+    skos:narrower
+        btoa:instrumentType , btoa:parValue , btoa:currentPricePctPar ,
+        btoa:spreadBps , btoa:maturityDate , btoa:seniority ;
+    skos:related      bto:Instrument , bto:Obligation .
+
+bto:Alt_CLO a skos:Concept ;
+    skos:prefLabel    "CLO"@en ;
+    skos:altLabel     "Collateralised loan obligation"@en , "Structured vehicle"@en ;
+    skos:definition   "A structured finance vehicle that issues rated tranches of notes backed by a diversified pool of leveraged loans."@en ;
+    skos:broader      bto:Alt_FunctionalArea_CLO ;
+    skos:narrower
+        btoa:trancheClass , btoa:attachmentPointPct , btoa:detachmentPointPct ,
+        btoa:walYears , btoa:ocRatio , btoa:icRatio .
+
+bto:Alt_Loan a skos:Concept ;
+    skos:prefLabel    "Loan / facility"@en ;
+    skos:altLabel     "Credit facility"@en , "Term loan"@en , "RCF"@en ;
+    skos:definition   "A bilateral or syndicated credit facility extended to a borrower, documented under a credit agreement."@en ;
+    skos:broader      bto:Alt_FunctionalArea_DirectLending ;
+    skos:narrower
+        btoa:facilityType , btoa:agentBank , btoa:sofrSpreadBps ,
+        btoa:pikToggle , btoa:originalIssueDiscount , btoa:prepaymentPremium ;
+    skos:related      bto:Obligation .
+
+bto:Alt_RealAsset a skos:Concept ;
+    skos:prefLabel    "Real asset"@en ;
+    skos:altLabel     "Real estate asset"@en ;
+    skos:definition   "A tangible asset such as real property, infrastructure, or natural resources held for investment purposes."@en ;
+    skos:broader      bto:Alt_FunctionalArea_RealAssets ;
+    skos:narrower     btoa:assetClass , btoa:appraisalValue , btoa:capRate , btoa:NOI , btoa:LTV , btoa:leaseTerm .
+
+bto:Alt_DistressedClaim a skos:Concept ;
+    skos:prefLabel    "Distressed claim"@en ;
+    skos:altLabel     "Bankruptcy claim"@en , "Distressed debt position"@en ;
+    skos:definition   "A debt or trade claim against a financially distressed or insolvent company, acquired at a discount to face value in anticipation of recovery through restructuring or liquidation."@en ;
+    skos:broader      bto:Alt_FunctionalArea_Distressed ;
+    skos:narrower
+        btoa:faceValue , btoa:purchasePrice , btoa:recoveryEstimatePct ,
+        btoa:caseStatus , btoa:claimClass ;
+    skos:related      bto:Obligation , bto:Instrument .
+
+bto:Alt_InfrastructureAsset a skos:Concept ;
+    skos:prefLabel    "Infrastructure asset"@en ;
+    skos:definition   "A long-life physical asset providing essential services, including energy, transport, utilities, and digital infrastructure."@en ;
+    skos:broader      bto:Alt_FunctionalArea_Infrastructure ;
+    skos:narrower
+        btoa:subSector , btoa:concessionTerm , btoa:revenueMechanism ,
+        btoa:regulatedFlag , btoa:DSCR .
+
+bto:Alt_Borrower a skos:Concept ;
+    skos:prefLabel    "Borrower"@en ;
+    skos:altLabel     "Obligor"@en , "Credit"@en ;
+    skos:definition   "A legal entity that has received or applied for debt financing from the fund or a syndicate."@en ;
+    skos:broader      bto:Party ;
+    skos:scopeNote    "Alt-domain extension of bto:Party."@en ;
+    skos:narrower     btoa:creditRating , btoa:totalLeverage , btoa:interestCoverage , btoa:industryClassification .
+
+
+# =============================================================================
+#  L4 — CORE ATTRIBUTES (shared)
+# =============================================================================
+
+btoa:legalName a skos:Concept ;
+    skos:prefLabel  "Legal name"@en ;
+    skos:definition "The full registered legal name of the Party as it appears in the instrument of incorporation."@en ;
+    skos:broader    bto:Party .
+
+btoa:LEI a skos:Concept ;
+    skos:prefLabel  "LEI"@en ;
+    skos:altLabel   "Legal Entity Identifier"@en ;
+    skos:definition "A 20-character ISO 17442 alphanumeric code assigned to a legal entity by the Global LEI System (GLEIF)."@en ;
+    skos:broader    bto:Party ;
+    skos:exactMatch <https://www.iso.org/standard/59771.html> .
+
+btoa:ISIN a skos:Concept ;
+    skos:prefLabel  "ISIN"@en ;
+    skos:altLabel   "International Securities Identification Number"@en ;
+    skos:definition "A 12-character alphanumeric code that uniquely identifies a financial instrument, as defined in ISO 6166."@en ;
+    skos:broader    bto:Instrument ;
+    skos:exactMatch <https://www.iso.org/standard/44811.html> .
+
+btoa:currency a skos:Concept ;
+    skos:prefLabel  "Currency"@en ;
+    skos:definition "The currency in which a monetary amount is denominated, expressed as a 3-letter ISO 4217 code."@en ;
+    skos:broader    bto:Instrument ;
+    skos:exactMatch <https://www.iso.org/iso-4217-currency-codes.html> .
+
+btoa:valuationDate a skos:Concept ;
+    skos:prefLabel  "Valuation date"@en ;
+    skos:definition "The date as of which a valuation is prepared. All inputs and comparable data should be as of this date."@en ;
+    skos:broader    bto:Valuation .
+
+btoa:methodology a skos:Concept ;
+    skos:prefLabel  "Valuation methodology"@en ;
+    skos:definition "The analytical approach used to determine value: e.g. DCF, Trading Comps, Transaction Comps, NAV, Cost Approach."@en ;
+    skos:broader    bto:Valuation .
+
+btoa:maturity a skos:Concept ;
+    skos:prefLabel  "Maturity"@en ;
+    skos:editorialNote "COLLISION TERM. In core Obligation, maturity = the date on which the principal is due. Domain subtypes: PE:FundTerm (years from first close), IB:LegalMaturity (bond final maturity date), Alt:LoanTenor (loan scheduled maturity)."@en ;
+    skos:broader    bto:Obligation .
+
+btoa:seniority a skos:Concept ;
+    skos:prefLabel  "Seniority"@en ;
+    skos:definition "The priority rank of a claim in the event of issuer default or liquidation. Valid values: First Lien, Second Lien, Mezzanine, Subordinated, Equity."@en ;
+    skos:broader    bto:Obligation .
+
+btoa:notional a skos:Concept ;
+    skos:prefLabel  "Notional"@en ;
+    skos:altLabel   "Principal"@en , "Face amount"@en ;
+    skos:definition "The face or principal amount of an obligation, before any discount or premium."@en ;
+    skos:broader    bto:Obligation .
+
+
+# =============================================================================
+#  L4 — PE-SPECIFIC ATTRIBUTES
+# =============================================================================
+
+btoa:vintageYear a skos:Concept ;
+    skos:prefLabel  "Vintage year"@en ;
+    skos:definition "The calendar year in which the PE fund held its first close and began making investments. Used to benchmark fund performance against peers."@en ;
+    skos:broader    bto:PE_Fund .
+
+btoa:carryRate a skos:Concept ;
+    skos:prefLabel  "Carry rate"@en ;
+    skos:altLabel   "Carried interest rate"@en , "Carry %"@en ;
+    skos:definition "The percentage of profits above the hurdle rate that accrues to the GP as carried interest. Market standard is 20%."@en ;
+    skos:broader    bto:PE_Fund .
+
+btoa:hurdleRate a skos:Concept ;
+    skos:prefLabel  "Hurdle rate"@en ;
+    skos:altLabel   "Preferred return"@en ;
+    skos:definition "The minimum annualised return that LPs must receive on their invested capital before the GP is entitled to carried interest. Market standard is 8% per annum."@en ;
+    skos:broader    bto:PE_Fund .
+
+btoa:tvpi a skos:Concept ;
+    skos:prefLabel  "TVPI"@en ;
+    skos:altLabel   "Total value to paid-in"@en , "Investment multiple"@en ;
+    skos:definition "The ratio of (current NAV + cumulative distributions) to total capital called. TVPI = (NAV + Distributions) / Paid-in Capital."@en ;
+    skos:broader    bto:PE_LPInterest .
+
+btoa:dpi a skos:Concept ;
+    skos:prefLabel  "DPI"@en ;
+    skos:altLabel   "Distributions to paid-in"@en , "Realisation multiple"@en ;
+    skos:definition "The ratio of cumulative distributions to total capital called. DPI = Cumulative Distributions / Paid-in Capital."@en ;
+    skos:broader    bto:PE_LPInterest .
+
+btoa:irrNet a skos:Concept ;
+    skos:prefLabel  "Net IRR"@en ;
+    skos:altLabel   "IRR (net)"@en , "LP IRR"@en ;
+    skos:definition "The internal rate of return to the LP, calculated on actual cash flows net of management fees, fund expenses, and carried interest."@en ;
+    skos:scopeNote  "COLLISION TERM: Always distinguish Net IRR (LP perspective, post fees) from Gross IRR (fund perspective, pre carry). Use irrNet for LP-facing reporting."@en ;
+    skos:broader    bto:PE_LPInterest .
+
+btoa:grossMOIC a skos:Concept ;
+    skos:prefLabel  "Gross MOIC"@en ;
+    skos:altLabel   "Money-on-money"@en , "Cash-on-cash multiple"@en ;
+    skos:definition "Gross Multiple on Invested Capital: total realised proceeds divided by total equity invested, before fees and carry. MOIC = Realised Proceeds / Equity Invested."@en ;
+    skos:broader    bto:PE_Exit .
+
+btoa:entryEBITDAMultiple a skos:Concept ;
+    skos:prefLabel  "Entry EV/EBITDA"@en ;
+    skos:altLabel   "Entry multiple"@en ;
+    skos:definition "The enterprise value divided by last-twelve-months EBITDA at the time of the initial investment."@en ;
+    skos:broader    bto:PE_Investment .
+
+
+# =============================================================================
+#  L4 — IB-SPECIFIC ATTRIBUTES
+# =============================================================================
+
+btoa:premiumToUnaffected a skos:Concept ;
+    skos:prefLabel  "Premium to unaffected"@en ;
+    skos:definition "The percentage premium of the offer price over the target company's unaffected share price, typically calculated using the 20-day volume-weighted average price (VWAP) prior to deal speculation."@en ;
+    skos:broader    bto:IB_MandATransaction .
+
+btoa:successFeePct a skos:Concept ;
+    skos:prefLabel  "Success fee"@en ;
+    skos:definition "The contingent fee payable to the bank upon successful completion of the transaction, typically calculated as a percentage of deal value under a Lehman or modified Lehman formula."@en ;
+    skos:broader    bto:IB_Mandate .
+
+btoa:underwritingSpread a skos:Concept ;
+    skos:prefLabel  "Underwriting spread"@en ;
+    skos:altLabel   "Gross spread"@en ;
+    skos:definition "The total fee paid by the issuer to the underwriting syndicate, expressed as a percentage of gross offering proceeds."@en ;
+    skos:broader    bto:IB_CapitalMarketsDeal .
+
+btoa:evEBITDA a skos:Concept ;
+    skos:prefLabel  "EV/EBITDA"@en ;
+    skos:definition "Enterprise Value divided by Last Twelve Months EBITDA. The primary trading multiple used in M&A and LBO analysis."@en ;
+    skos:broader    bto:IB_ComparableCompany .
+
+btoa:covenantType a skos:Concept ;
+    skos:prefLabel  "Covenant type"@en ;
+    skos:definition "The category of covenant: Financial (maintenance or incurrence), Negative (restrictive), Affirmative (positive), Reporting, or Change-of-Control."@en ;
+    skos:broader    bto:IB_Covenant .
+
+btoa:complianceStatus a skos:Concept ;
+    skos:prefLabel  "Compliance status"@en ;
+    skos:definition "The current state of a borrower's compliance with a covenant: Compliant, Waiver Requested, or Breached."@en ;
+    skos:broader    bto:IB_Covenant .
+
+
+# =============================================================================
+#  L4 — ALT / CREDIT-SPECIFIC ATTRIBUTES
+# =============================================================================
+
+btoa:spreadBps a skos:Concept ;
+    skos:prefLabel  "Spread (bps)"@en ;
+    skos:altLabel   "Credit spread"@en , "Margin"@en ;
+    skos:definition "The interest margin above the reference rate (SOFR, EURIBOR, or other base rate) paid by the borrower, expressed in basis points (1 bps = 0.01%)."@en ;
+    skos:broader    bto:Alt_CreditInstrument .
+
+btoa:ocRatio a skos:Concept ;
+    skos:prefLabel  "OC ratio"@en ;
+    skos:altLabel   "Overcollateralisation ratio"@en ;
+    skos:definition "The ratio of the par value of the CLO's collateral pool to the par value of the outstanding notes. Used as a structural test; breach triggers a diversion of interest proceeds."@en ;
+    skos:broader    bto:Alt_CLO .
+
+btoa:icRatio a skos:Concept ;
+    skos:prefLabel  "IC ratio"@en ;
+    skos:altLabel   "Interest coverage ratio"@en ;
+    skos:definition "The ratio of interest income generated by the CLO collateral pool to the interest expense on outstanding notes. Breach triggers diversion of proceeds."@en ;
+    skos:scopeNote  "COLLISION TERM: In CLO context, IC ratio = collateral interest / note interest. In PE/IB context, interest coverage = EBITDA / interest expense. These are different calculations."@en ;
+    skos:broader    bto:Alt_CLO .
+
+btoa:pikToggle a skos:Concept ;
+    skos:prefLabel  "PIK toggle"@en ;
+    skos:altLabel   "Pay-in-kind"@en ;
+    skos:definition "A loan feature allowing the borrower to elect to pay accrued interest in the form of additional principal (in-kind) rather than cash, typically at a higher margin."@en ;
+    skos:broader    bto:Alt_Loan .
+
+btoa:recoveryEstimatePct a skos:Concept ;
+    skos:prefLabel  "Recovery estimate"@en ;
+    skos:definition "The fund's estimate of the ultimate cash recovery on a distressed claim, expressed as a percentage of face value, derived from a restructuring plan or liquidation analysis."@en ;
+    skos:broader    bto:Alt_DistressedClaim .
+
+btoa:DSCR a skos:Concept ;
+    skos:prefLabel  "DSCR"@en ;
+    skos:altLabel   "Debt service coverage ratio"@en ;
+    skos:definition "The ratio of a project's or asset's net operating income to its debt service obligations (principal + interest). Used to assess infrastructure and real asset credit quality."@en ;
+    skos:broader    bto:Alt_InfrastructureAsset .
+
+
+# =============================================================================
+#  L5 — DATA ELEMENTS / CODE SETS (authoritative references)
+# =============================================================================
+
+bto:L5_LEI a skos:Concept ;
+    skos:prefLabel  "LEI code set"@en ;
+    skos:definition "The Global Legal Entity Identifier System managed by GLEIF. Provides 20-character identifiers for legal entities involved in financial transactions."@en ;
+    skos:broader    bto:CoreOntology ;
+    skos:exactMatch <https://www.gleif.org/> ;
+    skos:scopeNote  "Required on all bto:Party records. Format: 20 alphanumeric characters."@en .
+
+bto:L5_ISIN a skos:Concept ;
+    skos:prefLabel  "ISIN code set"@en ;
+    skos:definition "ISO 6166 — International Securities Identification Number. 12-character code for financial instruments, issued by national numbering agencies."@en ;
+    skos:broader    bto:CoreOntology ;
+    skos:exactMatch <https://www.iso.org/standard/44811.html> .
+
+bto:L5_ISO4217 a skos:Concept ;
+    skos:prefLabel  "ISO 4217 currency codes"@en ;
+    skos:definition "The ISO standard defining three-letter alphabetic codes for currencies (e.g. USD, EUR, GBP). Required on all monetary attributes."@en ;
+    skos:broader    bto:CoreOntology ;
+    skos:exactMatch <https://www.iso.org/iso-4217-currency-codes.html> .
+
+bto:L5_ISO3166 a skos:Concept ;
+    skos:prefLabel  "ISO 3166 country codes"@en ;
+    skos:definition "The ISO standard defining two-letter (alpha-2) and three-letter (alpha-3) codes for countries and territories."@en ;
+    skos:broader    bto:CoreOntology ;
+    skos:exactMatch <https://www.iso.org/iso-3166-country-codes.html> .
+
+bto:L5_GICS a skos:Concept ;
+    skos:prefLabel  "GICS"@en ;
+    skos:altLabel   "Global Industry Classification Standard"@en ;
+    skos:definition "The sector classification system jointly developed by MSCI and S&P. Used to classify portfolio companies and comparable companies by industry sector."@en ;
+    skos:broader    bto:PrivateEquityDomain ;
+    skos:exactMatch <https://www.msci.com/our-solutions/indexes/gics> .
+
+bto:L5_CFI a skos:Concept ;
+    skos:prefLabel  "CFI code"@en ;
+    skos:altLabel   "Classification of Financial Instruments"@en ;
+    skos:definition "ISO 10962 — a six-character alphabetic code classifying financial instruments by type, and applicable to all Instrument records."@en ;
+    skos:broader    bto:CoreOntology ;
+    skos:exactMatch <https://www.iso.org/standard/81140.html> .
+
+bto:L5_CreditRating a skos:Concept ;
+    skos:prefLabel  "Credit rating grade"@en ;
+    skos:definition "The credit quality classification assigned by a recognised rating agency (S&P, Moody's, Fitch). Used on Borrower.creditRating and CLO tranche class attributes."@en ;
+    skos:broader    bto:AltInvestmentsDomain ;
+    skos:example    "S&P: AAA, AA+, AA, A, BBB, BB, B, CCC, CC, C, D. Moody's: Aaa, Aa1, Aa2..."@en .
+
+bto:L5_FundStrategy a skos:Concept ;
+    skos:prefLabel  "Fund strategy enum"@en ;
+    skos:definition "Internal controlled vocabulary for PE fund strategies. Values: Buyout, Growth Equity, Venture Capital, Credit, Infrastructure, Real Estate, Fund of Funds, Secondaries."@en ;
+    skos:broader    bto:PrivateEquityDomain ;
+    skos:editorialNote "Maintained by the Data Governance team. Submit term requests via the Ontology Working Group process."@en .
+
+bto:L5_SeniorityEnum a skos:Concept ;
+    skos:prefLabel  "Seniority enum"@en ;
+    skos:definition "Internal controlled vocabulary for capital structure seniority. Values: First Lien, Second Lien, Unitranche, Mezzanine, Junior Subordinated, Preferred Equity, Common Equity."@en ;
+    skos:broader    bto:CoreOntology .
+
+bto:L5_ExitRoute a skos:Concept ;
+    skos:prefLabel  "Exit route enum"@en ;
+    skos:definition "Internal controlled vocabulary for PE exit routes. Values: Strategic Sale, Secondary Buyout, IPO, Recapitalisation, Management Buyout, Write-off."@en ;
+    skos:broader    bto:PrivateEquityDomain .
+
+# =============================================================================
+#  END OF FILE
+# =============================================================================
